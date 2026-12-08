@@ -19,9 +19,21 @@ from rlvr.verifiers import verify_final_line, weak_verifier
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12", "12", True),
+    ("Đáp số: +12", "12", False),
+    ("   Đáp số: 12", "12", False),
+    ("Đáp số: 9\nĐáp số: 12", "12", False),
+    ("Đáp số: 12  ", "12", False),
+    ("Đáp số: 125.", "125", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": "Trailing period after the integer on the final line (e.g. 'Đáp số: 125.'): weak_verifier extracts 125 and scores 1.0, while strict C1 rejects the trailing period and scores 0.0.",
+    "text": "100 + 25 = 125\nĐáp số: 125.",
+    "answer": "125",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
